@@ -1,0 +1,13 @@
+from .tiket import Tiket
+
+class TiketReguler(Tiket):
+    def __init__(self, judul_film: str, harga_dasar: float, kursi: str):
+        super().__init__(judul_film, harga_dasar)
+        self.kursi = kursi 
+    
+    def hitung_total(self) -> float: 
+        return self.harga_dasar * self.jumlah_tiket
+    def __str__(self) -> str:
+        return f"[REGULER]{self.judul_film} - {self.kursi} - Rp{self.hitung_total():,.0f}"
+           
+    
